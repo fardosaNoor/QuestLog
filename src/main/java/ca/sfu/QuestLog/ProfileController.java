@@ -82,16 +82,59 @@ public class ProfileController {
                 .filter(Task::isDone)
                 .count();
 
-        boolean firstQuestUnlocked =
+        // Check whether the student qualifies for each badge
+        boolean firstQuestQualified =
                 BadgeCalculator.hasFirstQuest(completedCount);
 
+        boolean sevenDayQualified =
+                BadgeCalculator.hasSevenDayStreak(currentStreak);
+
+        boolean taskMasterQualified =
+                BadgeCalculator.hasTaskMaster(completedCount);
+
+        // Remember new achievements permanently
+        boolean changed = false;
+
+        if (firstQuestQualified && !profile.isFirstQuestEarned()) {
+        profile.setFirstQuestEarned(true);
+        changed = true;
+        }
+
+        if (sevenDayQualified && !profile.isSevenDayStreakEarned()) {
+        profile.setSevenDayStreakEarned(true);
+        changed = true;
+        }
+
+        if (taskMasterQualified && !profile.isTaskMasterEarned()) {
+        profile.setTaskMasterEarned(true);
+        changed = true;
+        }
+
+        // Save newly earned badges to the database
+        if (changed) {
+        profileRepository.save(profile);
+        }
+
+        // Send saved badge statuses to Thymeleaf
         model.addAttribute(
                 "firstQuestUnlocked",
-                firstQuestUnlocked
+                profile.isFirstQuestEarned()
         );
 
-        return "profile";
+        model.addAttribute(
+                "sevenDayStreakUnlocked",
+                profile.isSevenDayStreakEarned()
+        );
+
+        model.addAttribute(
+                "taskMasterUnlocked",
+                profile.isTaskMasterEarned()
+        );
+
+           return "profile";
     }
+
+
 
     // Display the edit profile form
     @GetMapping("/profile/edit")
