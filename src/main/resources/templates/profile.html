@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>My Profile - QuestLog</title>
+    <link rel="stylesheet" th:href="@{/css/profile.css}">
+    <link rel="stylesheet" th:href="@{/css/themes.css}">
+    <link rel="stylesheet" th:href="@{/css/nav.css}">
+</head>
+
+<body th:class="${theme}">
+    <nav th:replace="~{fragments/navbar :: navbar('profile')}"></nav>
+    <main class="profile-container">
+        <!-- PAGE HEADER -->
+        <header class="profile-header">
+            <div>
+                <h1> My QuestLog Profile</h1>
+                <p>
+                    Your learning journey, progress,
+                    and goals in one place.
+                </p>
+            </div>
+        </header>
+
+
+
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="profile-section">
+
+            <h2>👤 Personal Information</h2>
+
+            <div class="profile-photo-section">
+                <div class="profile-avatar">
+                    <span th:text="${#strings.substring(user.name, 0, 1)}">
+                        S
+                    </span>
+
+                    <img th:src="@{/profile/photo}"
+                        alt="Profile picture"
+                        onerror="this.style.display='none'">
+                </div>
+
+                <form th:action="@{/profile/photo}"
+                    method="post"
+                    enctype="multipart/form-data"
+                    class="photo-upload-form">
+
+                    <label for="photo">Choose profile picture</label>
+
+                    <input type="file"
+                        id="photo"
+                        name="photo"
+                        accept="image/jpeg,image/png"
+                        required>
+
+                    <button type="submit">
+                        Upload Photo
+                    </button>
+                </form>
+
+            </div>
+            <div class="info-grid">
+                <div class="info-box">
+                    <span class="info-label">Name</span>
+                    <strong th:text="${user.name}">
+                        Student Name
+                    </strong>
+                </div>
+
+                <div class="info-box">
+                    <span class="info-label">Email</span>
+                    <strong th:text="${user.email}">
+                        student@example.com
+                    </strong>
+                </div>
+
+            </div>
+
+            <a class="profile-link"
+              th:href="@{/profile/edit}">
+                Edit Profile
+            </a>
+
+        </section>
+
+
+        <!-- BADGE COLLECTION -->
+        <section class="profile-section">
+
+            <h2>🏅 My Badges</h2>
+
+            <p class="section-description">
+                Complete tasks and build your streak
+                to unlock these achievements!
+            </p>
+
+            <div class="badges">
+
+                <div class="badge">
+                    <div class="badge-icon">🏅</div>
+                    <h3>First Quest</h3>
+                    <p>Complete your first task</p>
+
+                    <span class="unlocked" th:if="${firstQuestUnlocked}">
+                        🏆 Unlocked!
+                    </span>
+
+                    <span class="locked" th:unless="${firstQuestUnlocked}">
+                        🔒 Locked
+                    </span>
+                </div>
+
+                <div class="badge">
+                    <div class="badge-icon">🔥</div>
+                    <h3>7-Day Streak</h3>
+                    <p>
+                        Complete tasks for 7
+                        consecutive days
+                    </p>
+                    <span class="locked">🔒 Locked</span>
+                </div>
+
+                <div class="badge">
+                    <div class="badge-icon">⭐</div>
+                    <h3>Task Master</h3>
+                    <p>Complete 10 tasks</p>
+                    <span class="locked">🔒 Locked</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MY COLLECTION -->
+        <section class="profile-section">
+
+            <h2>🎒 My Collection</h2>
+
+            <p class="section-description">
+                Your purchased items from the XP Shop
+                will appear here.
+            </p>
+
+            <div class="collection-empty">
+                <div class="collection-icon">🎁</div>
+                <h3>Your collection is empty</h3>
+                <p>
+                    Visit the XP Shop to collect avatars,
+                    profile frames, and themes!
+                </p>
+            </div>
+
+        </section>
+
+        <!-- STREAK GOAL AND PROGRESS -->
+        <div class="progress-grid">
+
+            <!-- STREAK GOAL -->
+            <section class="profile-section">
+
+                <h2>🎯 My Streak Goal</h2>
+
+                <p class="section-description">
+                    Choose how many consecutive study
+                    days you want to achieve.
+                </p>
+
+                <div class="goal-display">
+                    Current Goal:
+                    <strong th:text="${profile.streakGoal}">
+                        7
+                    </strong>
+                    days
+                </div>
+
+                <form class="goal-form"
+                      th:action="@{/profile/streak-goal}"
+                      method="post">
+
+                    <!-- Spring Security CSRF token -->
+                    <input type="hidden"
+                          th:name="${_csrf.parameterName}"
+                          th:value="${_csrf.token}">
+
+                    <label for="streakGoal">
+                        Choose Your Goal:
+                    </label>
+
+                    <select id="streakGoal"
+                            name="streakGoal">
+
+                        <option value="7"
+                                th:selected="${profile.streakGoal == 7}">
+                            7 Days
+                        </option>
+
+                        <option value="14"
+                                th:selected="${profile.streakGoal == 14}">
+                            14 Days
+                        </option>
+
+                        <option value="30"
+                                th:selected="${profile.streakGoal == 30}">
+                            30 Days
+                        </option>
+
+                    </select>
+
+                    <button type="submit">
+                        Save Goal
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- STUDY STREAK -->  
+            <section class="profile-section streak-card">
+
+                <div class="streak-header">
+                    <div>
+                        <h2>🔥 My Study Streak</h2>
+                        <p class="section-description">
+                            Keep your study momentum going
+                        </p>
+                    </div>
+                    <div class="streak-flame">🔥</div>
+                </div>
+
+                <div class="streak-count">
+                    <strong th:text="${currentStreak}">0</strong>
+                    <span th:text="${currentStreak == 1 ? 'day streak' : 'days streak'}">
+                        days streak
+                    </span>
+                </div>
+
+                <div class="streak-progress-info">
+                    <span>Progress to your goal</span>
+                    <strong th:text="|${currentStreak} / ${profile.streakGoal} days|">
+                        0 / 7 days
+                    </strong>
+                </div>
+                <div class="streak-progress"
+                    role="progressbar"
+                    aria-label="Study streak progress"
+                    aria-valuemin="0"
+                    th:attr="aria-valuenow=${currentStreak},
+                            aria-valuemax=${profile.streakGoal}">
+
+                    <div class="streak-progress-fill"
+                        th:style="|width: ${progressPercent}%;|">
+                    </div>
+                </div>
+
+                <div class="streak-progress-footer">
+                    <span th:text="|${progressPercent}% completed|">
+                        0% completed
+                    </span>
+
+                    <span th:text="|${daysRemaining} days to goal|">
+                        7 days to goal
+                    </span>
+                </div>
+    </main>
+
+</body>
+</html>

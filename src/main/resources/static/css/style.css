@@ -147,8 +147,8 @@ button:focus-visible, a:focus-visible {
 .success {
     padding: 12px 14px;
     border-radius: 10px;
-    background: #eaf7ef;
-    color: var(--success);
+    background: var(--lavender-light);
+    color: var(--lavender-dark);
 }
 
 /* Dashboard */
@@ -260,4 +260,90 @@ button:focus-visible, a:focus-visible {
     .logo {
         font-size: 1.1rem;
     }
+
+        /* My Collection */
+    .collection-empty {
+        padding: 36px 20px;
+        text-align: center;
+        background: var(--lavender-light);
+        border: 1px dashed var(--lavender);
+        border-radius: 16px;
+    }
+
+    .collection-icon {
+        font-size: 42px;
+        margin-bottom: 12px;
+    }
+
+    .collection-empty h3 {
+        color: var(--lavender-dark);
+        margin: 8px 0;
+    }
+
+    .collection-empty p {
+        color: var(--muted);
+    }
+}
+
+.coin-balance {
+    display: inline-block;
+    background: var(--white);
+    color: var(--lavender-dark);
+    padding: 11px 18px;
+    border: 2px solid var(--lavender);
+    border-radius: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.shop-heading {
+    text-align: center;
+    margin-top: 56px;
+}
+
+.shop-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.color-icon {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--lavender);
+}
+
+.buy-button {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--lavender-light);
+    color: var(--lavender-dark);
+    font-size: 0.85rem;
+}
+
+.buy-button:hover {
+    background: var(--lavender);
+    color: var(--white);
+}
+
+.in-use {
+    opacity: 0.5;
+}
+
+.shop-card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--lavender-light);
+    font-size: 1.2rem;
 }

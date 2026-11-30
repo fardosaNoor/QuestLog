@@ -19,6 +19,13 @@ public class AppUser {
     @Column(nullable = false)
     private String password;
 
+    @Column (nullable = false)
+    private Integer coins = 100;
+
+    private String theme;
+
+    private Integer streakFreezes = 0;
+
     protected AppUser() {}
 
     public AppUser(String name, String email, String password) {
@@ -38,4 +45,41 @@ public class AppUser {
     public String getPassword() {
         return password;
     }
+
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public int getCoins() {
+        return coins;
+    }
+
+    public void setCoins(int coins) {
+        this.coins = coins;
+    }
+
+    public String getTheme() {
+        return theme;
+    }
+
+    public void setTheme(String theme) {
+        this.theme = theme;
+    }
+
+    public int getStreakFreezes() {
+        if (streakFreezes == null) {
+            return 0;
+        }
+        return streakFreezes;
+    }
+
+    public void setStreakFreezes(int streakFreezes) {
+        this.streakFreezes = streakFreezes;
+    }
+ 
 }
