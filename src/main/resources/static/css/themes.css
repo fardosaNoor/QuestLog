@@ -27,3 +27,141 @@
     --lavender-dark: #6f5aa8;
     --lavender-light: #eee9fb;
 }
+
+
+.site-nav-theme-logo {
+    display: none;
+}
+
+.theme-green .site-nav-theme-logo,
+.theme-red .site-nav-theme-logo,
+.theme-blue .site-nav-theme-logo,
+.theme-pink .site-nav-theme-logo {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    vertical-align: middle;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.theme-green .site-nav-star,
+.theme-red .site-nav-star,
+.theme-blue .site-nav-star,
+.theme-pink .site-nav-star {
+    display: none;
+}
+
+.theme-green .site-nav-theme-logo {
+    background-image: url("../images/themes/logo.png");
+}
+
+.theme-red .site-nav-theme-logo {
+    background-image: url("../images/themes/logo1.png");
+}
+
+.theme-blue .site-nav-theme-logo {
+    background-image: url("../images/themes/logo2.png");
+}
+
+.theme-pink .site-nav-theme-logo {
+    background-image: url("../images/themes/logo3.png");
+}
+
+.theme-green::before,
+.theme-red::before,
+.theme-blue::before,
+.theme-pink::before {
+    content: "";
+    position: fixed;
+    top: 72px;
+    left: 0;
+    width: 280px;
+    height: 187px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.theme-blue::before {
+    top: auto;
+    bottom: 0;
+}
+
+.theme-green::before {
+    background-image: url("../images/themes/corner.png");
+}
+
+.theme-red::before {
+    background-image: url("../images/themes/corner1.png");
+}
+
+.theme-blue::before {
+    background-image: url("../images/themes/corner2.png");
+}
+
+.theme-pink::before {
+    background-image: url("../images/themes/corner3.png");
+}
+
+.theme-green::after,
+.theme-red::after,
+.theme-blue::after,
+.theme-pink::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-size: 90px, 60px, 110px, 70px, 80px;
+    background-position: 96% 22%, 88% 72%, 8% 88%, 62% 96%, 38% 30%;
+    opacity: 0.14;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.theme-green::after {
+    background-image:
+        url("../images/themes/background.png"),
+        url("../images/themes/background.png"),
+        url("../images/themes/background.png"),
+        url("../images/themes/background.png"),
+        url("../images/themes/background.png");
+}
+
+.theme-red::after {
+    background-image:
+        url("../images/themes/background1.png"),
+        url("../images/themes/background1.png"),
+        url("../images/themes/background1.png"),
+        url("../images/themes/background1.png"),
+        url("../images/themes/background1.png");
+}
+
+.theme-blue::after {
+    background-image:
+        url("../images/themes/background2.png"),
+        url("../images/themes/background2.png"),
+        url("../images/themes/background2.png"),
+        url("../images/themes/background2.png"),
+        url("../images/themes/background2.png");
+}
+
+.theme-pink::after {
+    background-image:
+        url("../images/themes/background3.png"),
+        url("../images/themes/background3.png"),
+        url("../images/themes/background3.png"),
+        url("../images/themes/background3.png"),
+        url("../images/themes/background3.png");
+}
+
+@media (max-width: 700px) {
+    .theme-green::before,
+    .theme-red::before,
+    .theme-blue::before,
+    .theme-pink::before {
+        display: none;
+    }
+}

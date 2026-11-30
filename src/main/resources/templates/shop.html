@@ -47,7 +47,7 @@
             <section class="card"
                      th:classappend="${theme == 'theme-green'} ? 'in-use'">
                 <div class="shop-card-top">
-                    <span class="color-icon theme-green"></span>
+                    <img class="theme-icon" th:src="@{/images/themes/logo.png}" alt="">
                     <form th:unless="${#lists.contains(ownedItems, 'theme-green')}"
                           th:action="@{/shop/buy}" method="post">
                         <input type="hidden" name="itemName" value="theme-green">
@@ -67,7 +67,7 @@
             <section class="card"
                      th:classappend="${theme == 'theme-red'} ? 'in-use'">
                 <div class="shop-card-top">
-                    <span class="color-icon theme-red"></span>
+                    <img class="theme-icon" th:src="@{/images/themes/logo1.png}" alt="">
                     <form th:unless="${#lists.contains(ownedItems, 'theme-red')}"
                           th:action="@{/shop/buy}" method="post">
                         <input type="hidden" name="itemName" value="theme-red">
@@ -87,7 +87,7 @@
             <section class="card"
                      th:classappend="${theme == 'theme-pink'} ? 'in-use'">
                 <div class="shop-card-top">
-                    <span class="color-icon theme-pink"></span>
+                    <img class="theme-icon" th:src="@{/images/themes/logo3.png}" alt="">
                     <form th:unless="${#lists.contains(ownedItems, 'theme-pink')}"
                           th:action="@{/shop/buy}" method="post">
                         <input type="hidden" name="itemName" value="theme-pink">
@@ -107,7 +107,7 @@
             <section class="card"
                      th:classappend="${theme == 'theme-blue'} ? 'in-use'">
                 <div class="shop-card-top">
-                    <span class="color-icon theme-blue"></span>
+                    <img class="theme-icon" th:src="@{/images/themes/logo2.png}" alt="">
                     <form th:unless="${#lists.contains(ownedItems, 'theme-blue')}"
                           th:action="@{/shop/buy}" method="post">
                         <input type="hidden" name="itemName" value="theme-blue">
