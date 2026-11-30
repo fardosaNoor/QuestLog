@@ -92,6 +92,12 @@ public class ShopController {
 
         AppUser user = userRepository.findByEmail(authentication.getName()).orElseThrow();
 
+        if (itemName.equals("default")) {
+            user.setTheme(null);
+            userRepository.save(user);
+            return "redirect:/shop?used";
+        }
+
         if (!ownedItemRepository.existsByItemNameAndStudentEmail(itemName, user.getEmail())) {
             return "redirect:/shop?notOwned";
         }

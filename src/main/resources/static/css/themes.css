@@ -21,3 +21,9 @@
     --lavender-dark: #366096;
     --lavender-light: #d9e9fa;
 }
+
+.theme-default {
+    --lavender: #8b78c6;
+    --lavender-dark: #6f5aa8;
+    --lavender-light: #eee9fb;
+}

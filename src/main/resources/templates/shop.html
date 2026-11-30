@@ -30,6 +30,21 @@
         <h2 class="shop-heading">Themes</h2>
         <div class="dashboard-grid">
             <section class="card"
+                     th:classappend="${theme == null} ? 'in-use'">
+                <div class="shop-card-top">
+                    <span class="color-icon theme-default"></span>
+                    <form th:if="${theme != null}"
+                          th:action="@{/shop/use}" method="post">
+                        <input type="hidden" name="itemName" value="default">
+                        <button type="submit" class="buy-button">Use</button>
+                    </form>
+                    <span th:if="${theme == null}" class="badge">In use</span>
+                </div>
+                <h3>Default</h3>
+                <p>Free</p>
+            </section>
+
+            <section class="card"
                      th:classappend="${theme == 'theme-green'} ? 'in-use'">
                 <div class="shop-card-top">
                     <span class="color-icon theme-green"></span>
@@ -45,7 +60,7 @@
                     </form>
                     <span th:if="${theme == 'theme-green'}" class="badge">In use</span>
                 </div>
-                <h3>Green</h3>
+                <h3>Forest</h3>
                 <p>10 coins</p>
             </section>
 
@@ -65,7 +80,7 @@
                     </form>
                     <span th:if="${theme == 'theme-red'}" class="badge">In use</span>
                 </div>
-                <h3>Red</h3>
+                <h3>Autumn</h3>
                 <p>10 coins</p>
             </section>
 
@@ -85,7 +100,7 @@
                     </form>
                     <span th:if="${theme == 'theme-pink'}" class="badge">In use</span>
                 </div>
-                <h3>Pink</h3>
+                <h3>Sakura</h3>
                 <p>10 coins</p>
             </section>
 
@@ -105,7 +120,7 @@
                     </form>
                     <span th:if="${theme == 'theme-blue'}" class="badge">In use</span>
                 </div>
-                <h3>Blue</h3>
+                <h3>Ocean</h3>
                 <p>10 coins</p>
             </section>
         </div>
