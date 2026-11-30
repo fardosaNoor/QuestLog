@@ -136,22 +136,41 @@
         </section>
 
         <!-- MY COLLECTION -->
+        
         <section class="profile-section">
 
             <h2>🎒 My Collection</h2>
 
             <p class="section-description">
-                Your purchased items from the XP Shop
-                will appear here.
+                Items you've purchased from the XP Shop.
             </p>
 
-            <div class="collection-empty">
-                <div class="collection-icon">🎁</div>
-                <h3>Your collection is empty</h3>
-                <p>
-                    Visit the XP Shop to collect avatars,
-                    profile frames, and themes!
-                </p>
+            <!-- No purchased items -->
+            <div class="collection-placeholder"
+                th:if="${#lists.isEmpty(ownedItems)}">
+
+                <p>No items in your collection yet.</p>
+                <small>
+                    Visit the XP Shop to unlock items!
+                </small>
+            </div>
+
+            <!-- Purchased items -->
+            <div class="collection-grid"
+                th:unless="${#lists.isEmpty(ownedItems)}">
+
+                <div class="collection-item"
+                    th:each="item : ${ownedItems}">
+
+                    <span class="collection-icon">🎁</span>
+
+                    <h3 th:text="${item.itemName}">
+                        Purchased Item
+                    </h3>
+
+                    <span class="owned-label">Owned</span>
+
+                </div>
             </div>
 
         </section>

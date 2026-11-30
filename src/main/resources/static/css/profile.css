@@ -572,3 +572,48 @@ body {
 .photo-upload-form button:hover {
     background: #7154a5;
 }
+
+/* My Collection */
+
+.collection-placeholder {
+    background: var(--lavender-light);
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.collection-item {
+    background: var(--lavender-light);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.collection-icon {
+    font-size: 32px;
+}
+
+.collection-item h3 {
+    font-size: 16px;
+    color: var(--lavender-dark);
+}
+
+.owned-label {
+    display: inline-block;
+    background: white;
+    color: var(--success);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}

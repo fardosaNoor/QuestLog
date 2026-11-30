@@ -12,9 +12,16 @@ public class UserProfile {
 
     @Column(nullable = false)
     private int streakGoal = 7;
+        
+    @Column(nullable = false)
     private boolean firstQuestEarned = false;
+
+    @Column(nullable = false)
     private boolean sevenDayStreakEarned = false;
+
+    @Column(nullable = false)
     private boolean taskMasterEarned = false;
+
 
     protected UserProfile() {
     }

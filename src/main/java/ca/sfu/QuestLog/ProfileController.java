@@ -18,27 +18,29 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Controller
 public class ProfileController {
-
-    private final AppUserRepository repository;
-    private final TaskRepository taskRepository;
-    private final UserProfileRepository profileRepository;
-    private final StreakService streakService;
-    private final ProfilePhotoService photoService;
-
+        private final AppUserRepository repository;
+        private final UserProfileRepository profileRepository;
+        private final TaskRepository taskRepository;
+        private final StreakService streakService;
+        private final ProfilePhotoService photoService;
+        private final OwnedItemRepository ownedItemRepository;
     // One constructor with all dependencies
-    public ProfileController(
-            AppUserRepository repository,
-            UserProfileRepository profileRepository,
-            TaskRepository taskRepository,
-            StreakService streakService,
-            ProfilePhotoService photoService) {
+        public ProfileController(
+                AppUserRepository repository,
+                UserProfileRepository profileRepository,
+                TaskRepository taskRepository,
+                StreakService streakService,
+                ProfilePhotoService photoService,
+                OwnedItemRepository ownedItemRepository) {
 
         this.repository = repository;
         this.profileRepository = profileRepository;
         this.taskRepository = taskRepository;
         this.streakService = streakService;
         this.photoService = photoService;
-    }
+        this.ownedItemRepository = ownedItemRepository;
+        }
+
 
     // Display the logged-in student's profile
     @GetMapping("/profile")
@@ -51,6 +53,11 @@ public class ProfileController {
         UserProfile profile = profileRepository
                 .findById(user.getId())
                 .orElseGet(() -> new UserProfile(user.getId()));
+
+        List<OwnedItem> ownedItems =
+                ownedItemRepository.findByStudentEmail(user.getEmail());
+
+        model.addAttribute("ownedItems", ownedItems);      
 
         model.addAttribute("user", user);
         model.addAttribute("profile", profile);

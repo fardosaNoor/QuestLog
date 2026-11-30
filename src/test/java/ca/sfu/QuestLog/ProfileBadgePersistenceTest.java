@@ -23,6 +23,7 @@ class ProfileBadgePersistenceTest {
     private TaskRepository taskRepository;
     private StreakService streakService;
     private ProfilePhotoService photoService;
+    private OwnedItemRepository ownedItemRepository;
 
     private ProfileController controller;
     private Authentication authentication;
@@ -39,13 +40,15 @@ class ProfileBadgePersistenceTest {
         taskRepository = mock(TaskRepository.class);
         streakService = mock(StreakService.class);
         photoService = mock(ProfilePhotoService.class);
+        ownedItemRepository = mock(OwnedItemRepository.class);
 
         controller = new ProfileController(
                 userRepository,
                 profileRepository,
                 taskRepository,
                 streakService,
-                photoService
+                photoService,
+                ownedItemRepository
         );
 
         authentication = mock(Authentication.class);
@@ -70,6 +73,10 @@ class ProfileBadgePersistenceTest {
                 .thenReturn(Optional.of(profile));
 
         when(taskRepository.findByStudentEmail(
+                "student@example.com"))
+                .thenReturn(List.of());
+
+        when(ownedItemRepository.findByStudentEmail(
                 "student@example.com"))
                 .thenReturn(List.of());
     }
