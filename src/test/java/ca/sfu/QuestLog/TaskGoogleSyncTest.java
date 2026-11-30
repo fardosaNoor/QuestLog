@@ -32,6 +32,7 @@ class TaskGoogleSyncTest {
 
     private TaskRepository tasks;
     private GoogleCalendarService google;
+    private TaskReminderService reminders;
     private PlannerController controller;
     private final Authentication auth = new TestingAuthenticationToken(EMAIL, "pw");
 
@@ -39,8 +40,9 @@ class TaskGoogleSyncTest {
     void setUp() {
         tasks = mock(TaskRepository.class);
         google = mock(GoogleCalendarService.class);
+        reminders = mock(TaskReminderService.class);
         controller = new PlannerController(tasks, mock(CourseRepository.class),
-                mock(CalendarEventRepository.class), google);
+                mock(CalendarEventRepository.class), google, reminders);
         ReflectionTestUtils.setField(controller, "zoneName", ZONE.getId());
         when(tasks.save(any(Task.class))).thenAnswer(inv -> inv.getArgument(0));
     }
@@ -74,6 +76,14 @@ class TaskGoogleSyncTest {
 
         verify(google, never()).createEvent(anyString(), anyString(), any(), any());
         assertNull(savedTask().getGoogleEventId());
+    }
+
+    @Test
+    void addingATaskChecksForAnImmediateReminder() {
+        controller.addTask(auth, "Quiz", "2026-12-04T23:59", null, null, new RedirectAttributesModelMap());
+
+        Task saved = savedTask();
+        verify(reminders).remindIfDueSoon(saved);
     }
 
     @Test
