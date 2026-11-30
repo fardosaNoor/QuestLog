@@ -64,11 +64,11 @@ public class PlannerController {
     @Value("${PLANNER_ZONE:America/Vancouver}")
     private String zoneName;
 
-        public PlannerController(TaskRepository taskRepository,
+    public PlannerController(TaskRepository taskRepository,
                              CourseRepository courseRepository,
                              CalendarEventRepository eventRepository,
                              GoogleCalendarService google,
-                             TaskReminderService reminders) {
+                             TaskReminderService reminders,
                              AppUserRepository userRepository) {
         this.taskRepository = taskRepository;
         this.courseRepository = courseRepository;
