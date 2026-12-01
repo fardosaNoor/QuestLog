@@ -9,7 +9,7 @@
     Each page must also load /css/nav.css.
 -->
 <nav th:fragment="navbar(active)" class="site-nav" aria-label="Main">
-    <a class="site-nav-logo" th:href="@{/dashboard}">✦ QuestLog</a>
+    <a class="site-nav-logo" th:href="@{/dashboard}"><span class="site-nav-theme-logo"></span><span class="site-nav-star">✦</span> QuestLog</a>
 
     <div class="site-nav-links">
         <a class="site-nav-link" th:href="@{/dashboard}"
@@ -33,18 +33,23 @@
             <button type="submit" class="site-nav-link">Log out</button>
         </form>
 
-        <!--/* Profile: the user's photo, or a placeholder silhouette if they haven't uploaded one.
-             /profile/photo returns 404 when there's no photo, so the <img> removes itself. */-->
-        <a class="site-nav-avatar" th:href="@{/profile}"
-           th:classappend="${active == 'profile'} ? 'is-active'"
-           th:attr="aria-current=${active == 'profile'} ? 'page'"
-           aria-label="Profile" title="Profile">
-            <svg class="site-nav-avatar-placeholder" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="9" r="4"/>
-                <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
-            </svg>
-            <img th:src="@{/profile/photo}" alt="" onerror="this.remove()">
-        </a>
+        <span class="site-nav-avatar-wrap">
+            <a class="site-nav-avatar" th:href="@{/profile}"
+               th:classappend="${active == 'profile'} ? 'is-active'"
+               th:attr="aria-current=${active == 'profile'} ? 'page'"
+               aria-label="Profile" title="Profile">
+                <svg class="site-nav-avatar-placeholder" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="9" r="4"/>
+                    <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+                </svg>
+                <img th:src="@{/profile/photo}" alt="" onerror="this.remove()">
+            </a>
+
+            <img th:if="${frame != null}"
+                 class="site-nav-frame"
+                 th:src="@{/images/frames/{name}.png(name=${frame})}"
+                 alt="">
+        </span>
     </div>
 </nav>
 

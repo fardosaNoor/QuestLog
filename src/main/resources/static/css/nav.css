@@ -154,3 +154,31 @@
         height: 38px;
     }
 }
+
+.site-nav-avatar-wrap {
+    position: relative;
+    display: inline-flex;
+    margin-left: 10px;
+}
+
+.site-nav-avatar-wrap .site-nav-avatar {
+    margin-left: 0;
+}
+
+.site-nav-frame {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 64px;
+    height: 64px;
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    .site-nav-frame {
+        top: -8px;
+        left: -8px;
+        width: 54px;
+        height: 54px;
+    }
+}

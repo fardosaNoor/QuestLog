@@ -47,6 +47,7 @@ public class ShopController {
         model.addAttribute("coins", user.getCoins());
         model.addAttribute("ownedItems", ownedItems);
         model.addAttribute("theme", user.getTheme());
+        model.addAttribute("frame", user.getFrame());
         model.addAttribute("streakFreezes", user.getStreakFreezes());
         model.addAttribute("frozenToday", frozenDayRepository.existsByStudentEmailAndFrozenDate(user.getEmail(), today));
 
@@ -59,7 +60,9 @@ public class ShopController {
             @RequestParam("itemName") String itemName) {
 
         if (!itemName.equals("theme-green") && !itemName.equals("theme-red")
-                && !itemName.equals("theme-pink") && !itemName.equals("theme-blue")) {
+                && !itemName.equals("theme-pink") && !itemName.equals("theme-blue")
+                && !itemName.equals("frame-sakura") && !itemName.equals("frame-oak")
+                && !itemName.equals("frame-christmas") && !itemName.equals("frame-present")) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "Invalid item");
@@ -92,6 +95,12 @@ public class ShopController {
 
         AppUser user = userRepository.findByEmail(authentication.getName()).orElseThrow();
 
+        if (itemName.equals("default")) {
+            user.setTheme(null);
+            userRepository.save(user);
+            return "redirect:/shop?used";
+        }
+
         if (!ownedItemRepository.existsByItemNameAndStudentEmail(itemName, user.getEmail())) {
             return "redirect:/shop?notOwned";
         }
@@ -100,6 +109,30 @@ public class ShopController {
         userRepository.save(user);
 
         return "redirect:/shop?used";
+    }
+
+    @PostMapping("/shop/frame/use")
+    public String useFrame(
+            Authentication authentication,
+            @RequestParam("itemName") String itemName) {
+
+        AppUser user = userRepository.findByEmail(authentication.getName()).orElseThrow();
+
+        if (itemName.equals("none")) {
+            user.setFrame(null);
+            userRepository.save(user);
+            return "redirect:/shop?frameUsed";
+        }
+
+        if (!itemName.startsWith("frame-")
+                || !ownedItemRepository.existsByItemNameAndStudentEmail(itemName, user.getEmail())) {
+            return "redirect:/shop?notOwned";
+        }
+
+        user.setFrame(itemName);
+        userRepository.save(user);
+
+        return "redirect:/shop?frameUsed";
     }
 
     @PostMapping("/shop/freeze/buy")

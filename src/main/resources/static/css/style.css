@@ -347,3 +347,22 @@ button:focus-visible, a:focus-visible {
     background: var(--lavender-light);
     font-size: 1.2rem;
 }
+
+.theme-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.frame-icon {
+    width: 80px;
+    height: 80px;
+}
+
+.no-frame-icon {
+    display: inline-block;
+    width: 56px;
+    height: 56px;
+    margin: 12px;
+    border: 3px dashed var(--border);
+    border-radius: 50%;
+}

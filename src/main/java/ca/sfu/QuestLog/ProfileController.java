@@ -61,6 +61,7 @@ public class ProfileController {
 
         model.addAttribute("user", user);
         model.addAttribute("profile", profile);
+        model.addAttribute("frame", user.getFrame());
         model.addAttribute("theme", user.getTheme());
         model.addAttribute("coins", user.getCoins());
         model.addAttribute("xp", user.getXp());
@@ -156,7 +157,8 @@ public class ProfileController {
 
         model.addAttribute("user", user);
         model.addAttribute("theme", user.getTheme());
-
+        model.addAttribute("frame", user.getFrame());
+                
         return "edit-profile";
     }
 
