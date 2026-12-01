@@ -5,8 +5,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
-// Adds the logged-in user's coin balance to every page, so the shared navbar
-// (templates/fragments/navbar.html) can always show it.
+// Adds the logged-in user's coin balance and profile frame to every page, so the shared navbar
+// (templates/fragments/navbar.html) can always show them.
 // Controllers that set "coins" themselves (dashboard, shop) still win, since they run after this.
 @ControllerAdvice
 public class NavbarModelAdvice {
@@ -26,6 +26,18 @@ public class NavbarModelAdvice {
         }
         return users.findByEmail(authentication.getName())
                 .map(AppUser::getCoins)
+                .orElse(null);
+    }
+
+    @ModelAttribute("frame")
+    public String frame(Authentication authentication) {
+        if (authentication == null
+                || !authentication.isAuthenticated()
+                || authentication instanceof AnonymousAuthenticationToken) {
+            return null;
+        }
+        return users.findByEmail(authentication.getName())
+                .map(AppUser::getFrame)
                 .orElse(null);
     }
 }

@@ -24,6 +24,8 @@ public class AppUser {
 
     private String theme;
 
+    private String frame;
+
     private Integer streakFreezes = 0;
 
     protected AppUser() {}
@@ -80,6 +82,14 @@ public class AppUser {
 
     public void setStreakFreezes(int streakFreezes) {
         this.streakFreezes = streakFreezes;
+    }
+    
+    public String getFrame() {
+        return frame;
+    }
+
+    public void setFrame(String frame) {
+        this.frame = frame;
     }
  
 }
