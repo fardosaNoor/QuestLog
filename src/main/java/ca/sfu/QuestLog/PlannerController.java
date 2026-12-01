@@ -238,8 +238,15 @@ public class PlannerController {
                         .findByEmail(authentication.getName())
                         .orElseThrow();
 
+                // Coin Booster from the shop doubles the coins for 24 hours
+                int coinReward = 5;
+                LocalDateTime now = LocalDateTime.now(ZoneId.of("America/Vancouver"));
+                if (user.getBoostUntil() != null && user.getBoostUntil().isAfter(now)) {
+                    coinReward = coinReward * 2;
+                }
+
                 user.setXp(user.getXp() + 10);
-                user.setCoins(user.getCoins() + 5);
+                user.setCoins(user.getCoins() + coinReward);
 
                 task.setRewardsClaimed(true);
 

@@ -68,10 +68,10 @@
     background-image: url("../images/themes/logo3.png");
 }
 
-.theme-green::before,
-.theme-red::before,
-.theme-blue::before,
-.theme-pink::before {
+body.theme-green::before,
+body.theme-red::before,
+body.theme-blue::before,
+body.theme-pink::before {
     content: "";
     position: fixed;
     top: 72px;
@@ -85,31 +85,31 @@
     z-index: -1;
 }
 
-.theme-blue::before {
+body.theme-blue::before {
     top: auto;
     bottom: 0;
 }
 
-.theme-green::before {
+body.theme-green::before {
     background-image: url("../images/themes/corner.png");
 }
 
-.theme-red::before {
+body.theme-red::before {
     background-image: url("../images/themes/corner1.png");
 }
 
-.theme-blue::before {
+body.theme-blue::before {
     background-image: url("../images/themes/corner2.png");
 }
 
-.theme-pink::before {
+body.theme-pink::before {
     background-image: url("../images/themes/corner3.png");
 }
 
-.theme-green::after,
-.theme-red::after,
-.theme-blue::after,
-.theme-pink::after {
+body.theme-green::after,
+body.theme-red::after,
+body.theme-blue::after,
+body.theme-pink::after {
     content: "";
     position: fixed;
     inset: 0;
@@ -121,7 +121,7 @@
     z-index: -1;
 }
 
-.theme-green::after {
+body.theme-green::after {
     background-image:
         url("../images/themes/background.png"),
         url("../images/themes/background.png"),
@@ -130,7 +130,7 @@
         url("../images/themes/background.png");
 }
 
-.theme-red::after {
+body.theme-red::after {
     background-image:
         url("../images/themes/background1.png"),
         url("../images/themes/background1.png"),
@@ -139,7 +139,7 @@
         url("../images/themes/background1.png");
 }
 
-.theme-blue::after {
+body.theme-blue::after {
     background-image:
         url("../images/themes/background2.png"),
         url("../images/themes/background2.png"),
@@ -148,7 +148,7 @@
         url("../images/themes/background2.png");
 }
 
-.theme-pink::after {
+body.theme-pink::after {
     background-image:
         url("../images/themes/background3.png"),
         url("../images/themes/background3.png"),
@@ -158,10 +158,10 @@
 }
 
 @media (max-width: 700px) {
-    .theme-green::before,
-    .theme-red::before,
-    .theme-blue::before,
-    .theme-pink::before {
+    body.theme-green::before,
+    body.theme-red::before,
+    body.theme-blue::before,
+    body.theme-pink::before {
         display: none;
     }
 }

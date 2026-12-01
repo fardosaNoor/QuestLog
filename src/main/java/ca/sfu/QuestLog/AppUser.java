@@ -1,4 +1,3 @@
-
 package ca.sfu.QuestLog;
 
 import jakarta.persistence.Column;
@@ -6,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import java.time.LocalDateTime;
 
 @Entity
 public class AppUser {
@@ -26,14 +26,15 @@ public class AppUser {
     @Column (nullable = false)
     private Integer coins = 100;
 
-    @Column(nullable = false)
-    private int xp = 0;
+    private Integer xp = 0;
 
     private String theme;
 
     private String frame;
 
     private Integer streakFreezes = 0;
+
+    private LocalDateTime boostUntil;
 
     protected AppUser() {}
 
@@ -74,6 +75,9 @@ public class AppUser {
 
 
     public int getXp() {
+        if (xp == null) {
+            return 0;
+        }
         return xp;
     }
 
@@ -99,6 +103,14 @@ public class AppUser {
 
     public void setStreakFreezes(int streakFreezes) {
         this.streakFreezes = streakFreezes;
+    }
+
+    public LocalDateTime getBoostUntil() {
+        return boostUntil;
+    }
+
+    public void setBoostUntil(LocalDateTime boostUntil) {
+        this.boostUntil = boostUntil;
     }
     
     public String getFrame() {

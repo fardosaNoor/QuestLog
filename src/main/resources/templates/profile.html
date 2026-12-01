@@ -188,7 +188,7 @@
             <h2>🎒 My Collection</h2>
 
             <p class="section-description">
-                Items you've purchased from the XP Shop.
+                Items you've purchased from the Coin Shop.
             </p>
 
             <!-- No purchased items -->
@@ -197,28 +197,32 @@
 
                 <p>No items in your collection yet.</p>
                 <small>
-                    Visit the XP Shop to unlock items!
+                    Visit the Coin Shop to unlock items!
                 </small>
             </div>
 
-            <!-- Purchased items -->
             <div class="collection-grid"
                 th:unless="${#lists.isEmpty(ownedItems)}">
                                         
                 <div class="collection-item"
                     th:each="item : ${ownedItems}">
-
                     <div class="collection-top">
-                        <span class="theme-swatch"
+                        <span th:if="${#strings.startsWith(item.itemName, 'theme-')}"
+                            class="theme-swatch"
                             th:classappend="${item.itemName}">
                         </span>
 
-                        <span th:if="${item.itemName == theme}"
+                        <img th:if="${#strings.startsWith(item.itemName, 'frame-')}"
+                            class="collection-frame"
+                            th:src="@{/images/frames/{name}.png(name=${item.itemName})}"
+                            alt="">
+
+                        <span th:if="${item.itemName == theme or item.itemName == frame}"
                             class="equipped-label">
                             Equipped
                         </span>
 
-                        <form th:unless="${item.itemName == theme}"
+                        <form th:if="${#strings.startsWith(item.itemName, 'theme-') and item.itemName != theme}"
                             th:action="@{/shop/use}"
                             method="post">
 
@@ -230,16 +234,35 @@
                                 Equip
                             </button>
                         </form>
-                    </div>
-                <div class="collection-details">
-                    <h3 th:text="${#strings.capitalize(#strings.substringAfter(item.itemName, 'theme-'))}">
-                        Green
-                    </h3>
-                    <span class="collection-owned">Owned</span>
-                </div>
 
-            </div>
-        </div>
+                        <form th:if="${#strings.startsWith(item.itemName, 'frame-') and item.itemName != frame}"
+                            th:action="@{/shop/frame/use}"
+                            method="post">
+
+                            <input type="hidden"
+                                name="itemName"
+                                th:value="${item.itemName}">
+
+                            <button type="submit" class="collection-equip-btn">
+                                Equip
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="collection-details">
+                        <h3 th:switch="${item.itemName}">
+                            <span th:case="'theme-green'">Forest</span>
+                            <span th:case="'theme-red'">Autumn</span>
+                            <span th:case="'theme-pink'">Sakura</span>
+                            <span th:case="'theme-blue'">Ocean</span>
+                            <span th:case="'frame-sakura'">Sakura Frame</span>
+                            <span th:case="'frame-oak'">Oak Frame</span>
+                            <span th:case="'frame-christmas'">Christmas Wreath</span>
+                            <span th:case="'frame-present'">Present Frame</span>
+                        </h3>
+                        <span class="collection-owned">Owned</span>
+                    </div>
+                </div>
 
         </section>
 

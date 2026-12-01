@@ -1,7 +1,9 @@
 package ca.sfu.QuestLog;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -50,6 +52,14 @@ public class ShopController {
         model.addAttribute("frame", user.getFrame());
         model.addAttribute("streakFreezes", user.getStreakFreezes());
         model.addAttribute("frozenToday", frozenDayRepository.existsByStudentEmailAndFrozenDate(user.getEmail(), today));
+
+        LocalDateTime now = LocalDateTime.now(ZoneId.of("America/Vancouver"));
+        boolean boostActive = user.getBoostUntil() != null && user.getBoostUntil().isAfter(now);
+        model.addAttribute("boostActive", boostActive);
+        if (boostActive) {
+            model.addAttribute("boostUntil",
+                    user.getBoostUntil().format(DateTimeFormatter.ofPattern("MMM d, h:mm a")));
+        }
 
         return "shop";
     }
@@ -174,5 +184,29 @@ public class ShopController {
         frozenDayRepository.save(new FrozenDay(user.getEmail(), today));
 
         return "redirect:/shop?frozen";
+    }
+
+    @PostMapping("/shop/boost/buy")
+    public String buyCoinBoost(Authentication authentication) {
+
+        int price = 30;
+
+        AppUser user = userRepository.findByEmail(authentication.getName()).orElseThrow();
+
+        LocalDateTime now = LocalDateTime.now(ZoneId.of("America/Vancouver"));
+
+        if (user.getBoostUntil() != null && user.getBoostUntil().isAfter(now)) {
+            return "redirect:/shop?boostActive";
+        }
+
+        if (user.getCoins() < price) {
+            return "redirect:/shop?notEnoughCoins";
+        }
+
+        user.setCoins(user.getCoins() - price);
+        user.setBoostUntil(now.plusHours(24));
+        userRepository.save(user);
+
+        return "redirect:/shop?boosted";
     }
 }
