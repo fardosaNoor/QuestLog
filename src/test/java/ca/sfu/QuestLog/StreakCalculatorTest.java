@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class StreakCalculatorTest {
 
@@ -57,4 +58,26 @@ class StreakCalculatorTest {
         assertEquals(0,
                 StreakCalculator.calculateStreak(Set.of(), today));
     }
+
+
+@Test
+void sevenDayStreakUnlocksBadge() {
+    LocalDate today = LocalDate.of(2026, 11, 30);
+
+    Set<LocalDate> dates = Set.of(
+            today,
+            today.minusDays(1),
+            today.minusDays(2),
+            today.minusDays(3),
+            today.minusDays(4),
+            today.minusDays(5),
+            today.minusDays(6)
+    );
+
+    int streak = StreakCalculator.calculateStreak(dates, today);
+
+    assertEquals(7, streak);
+    assertTrue(BadgeCalculator.hasSevenDayStreak(streak));
+}
+
 }

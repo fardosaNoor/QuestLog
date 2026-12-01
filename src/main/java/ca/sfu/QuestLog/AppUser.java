@@ -1,7 +1,11 @@
 
 package ca.sfu.QuestLog;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 @Entity
 public class AppUser {
@@ -21,6 +25,9 @@ public class AppUser {
 
     @Column (nullable = false)
     private Integer coins = 100;
+
+    @Column(nullable = false)
+    private int xp = 0;
 
     private String theme;
 
@@ -64,6 +71,16 @@ public class AppUser {
     public void setCoins(int coins) {
         this.coins = coins;
     }
+
+
+    public int getXp() {
+        return xp;
+    }
+
+    public void setXp(int xp) {
+        this.xp = xp;
+    }
+
 
     public String getTheme() {
         return theme;

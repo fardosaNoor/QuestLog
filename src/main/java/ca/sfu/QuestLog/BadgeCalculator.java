@@ -29,4 +29,12 @@ public class BadgeCalculator {
     public static boolean hasFirstQuest(long completedCount) {
         return completedCount >= 1;
     }
+
+    public static boolean hasSevenDayStreak(int currentStreak) {
+        return currentStreak >= 7;
+    }
+
+    public static boolean hasTaskMaster(long completedCount) {
+        return completedCount >= 10;
+    }
 }

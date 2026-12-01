@@ -84,6 +84,18 @@
                     </strong>
                 </div>
 
+                <div class="profile-coins">
+                    <strong>Coins:</strong>
+                    <span th:text="${coins}">0</span>
+                </div>
+
+
+                <div class="profile-xp">
+                    <strong>Total XP:</strong>
+                    <span th:text="${xp}">0</span>
+                </div>
+
+
             </div>
 
             <a class="profile-link"
@@ -120,21 +132,49 @@
                     </span>
                 </div>
 
-                <div class="badge">
+                            
+                <div class="badge"
+                    th:classappend="${profile.sevenDayStreakEarned} ? 'unlocked' : ''">
+
                     <div class="badge-icon">🔥</div>
+
                     <h3>7-Day Streak</h3>
+
                     <p>
-                        Complete tasks for 7
-                        consecutive days
+                        Complete tasks for 7 consecutive days
                     </p>
-                    <span class="locked">🔒 Locked</span>
+
+                    <span th:if="${profile.sevenDayStreakEarned}"
+                        class="unlocked">
+                        🏆 Unlocked!
+                    </span>
+
+                    <span th:unless="${profile.sevenDayStreakEarned}"
+                        class="locked">
+                        🔒 Locked
+                    </span>
                 </div>
 
-                <div class="badge">
+
+                                
+                <div class="badge"
+                    th:classappend="${profile.taskMasterEarned} ? 'unlocked' : ''">
+
                     <div class="badge-icon">⭐</div>
+
                     <h3>Task Master</h3>
                     <p>Complete 10 tasks</p>
-                    <span class="locked">🔒 Locked</span>
+
+                    <span th:if="${profile.taskMasterEarned}"
+                        class="unlocked">
+                        🏆 Unlocked!
+                    </span>
+
+                    <span th:unless="${profile.taskMasterEarned}"
+                        class="locked">
+                        🔒 Locked
+                    </span>
+
                 </div>
 
             </div>
@@ -142,23 +182,64 @@
         </section>
 
         <!-- MY COLLECTION -->
+        
         <section class="profile-section">
 
             <h2>🎒 My Collection</h2>
 
             <p class="section-description">
-                Your purchased items from the XP Shop
-                will appear here.
+                Items you've purchased from the XP Shop.
             </p>
 
-            <div class="collection-empty">
-                <div class="collection-icon">🎁</div>
-                <h3>Your collection is empty</h3>
-                <p>
-                    Visit the XP Shop to collect avatars,
-                    profile frames, and themes!
-                </p>
+            <!-- No purchased items -->
+            <div class="collection-placeholder"
+                th:if="${#lists.isEmpty(ownedItems)}">
+
+                <p>No items in your collection yet.</p>
+                <small>
+                    Visit the XP Shop to unlock items!
+                </small>
             </div>
+
+            <!-- Purchased items -->
+            <div class="collection-grid"
+                th:unless="${#lists.isEmpty(ownedItems)}">
+                                        
+                <div class="collection-item"
+                    th:each="item : ${ownedItems}">
+
+                    <div class="collection-top">
+                        <span class="theme-swatch"
+                            th:classappend="${item.itemName}">
+                        </span>
+
+                        <span th:if="${item.itemName == theme}"
+                            class="equipped-label">
+                            Equipped
+                        </span>
+
+                        <form th:unless="${item.itemName == theme}"
+                            th:action="@{/shop/use}"
+                            method="post">
+
+                            <input type="hidden"
+                                name="itemName"
+                                th:value="${item.itemName}">
+
+                            <button type="submit" class="collection-equip-btn">
+                                Equip
+                            </button>
+                        </form>
+                    </div>
+                <div class="collection-details">
+                    <h3 th:text="${#strings.capitalize(#strings.substringAfter(item.itemName, 'theme-'))}">
+                        Green
+                    </h3>
+                    <span class="collection-owned">Owned</span>
+                </div>
+
+            </div>
+        </div>
 
         </section>
 

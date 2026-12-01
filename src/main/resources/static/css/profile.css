@@ -573,6 +573,109 @@ body {
     background: #7154a5;
 }
 
+/* My Collection */
+
+.collection-placeholder {
+    background: var(--lavender-light);
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.collection-item {
+    background: #ffffff;
+    border: 1px solid #e9e5ee;
+    border-radius: 14px;
+    padding: 16px;
+    min-height: 110px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    text-align: left;
+}
+
+/* Top row: colour square and action */
+.collection-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.theme-swatch {
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    display: inline-block;
+    background: #cccccc;
+}
+
+.theme-swatch.theme-green {
+    background: #9db9ab;
+}
+
+.theme-swatch.theme-red {
+    background: #c97070;
+}
+
+.theme-swatch.theme-pink {
+    background: #d77aa2;
+}
+
+.theme-swatch.theme-blue {
+    background: #6ca0ce;
+}
+
+/* Theme name and ownership */
+.collection-details h3 {
+    margin: 0 0 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.collection-owned {
+    font-size: 11px;
+    color: #999;
+}
+
+/* Equip and Equipped */
+.collection-top form {
+    margin: 0;
+}
+
+.collection-equip-btn,
+.equipped-label {
+    background: #e6f5eb;
+    color: #37805a;
+    border: none;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.collection-equip-btn {
+    cursor: pointer;
+}
+
+.collection-equip-btn:hover {
+    background: #d4ebdc;
+}
+
+.collection-equip-btn:focus-visible {
+    outline: 2px solid #37805a;
+    outline-offset: 2px;
 .profile-avatar-wrap {
     position: relative;
     width: 110px;

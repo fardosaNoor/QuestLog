@@ -18,27 +18,29 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Controller
 public class ProfileController {
-
-    private final AppUserRepository repository;
-    private final TaskRepository taskRepository;
-    private final UserProfileRepository profileRepository;
-    private final StreakService streakService;
-    private final ProfilePhotoService photoService;
-
+        private final AppUserRepository repository;
+        private final UserProfileRepository profileRepository;
+        private final TaskRepository taskRepository;
+        private final StreakService streakService;
+        private final ProfilePhotoService photoService;
+        private final OwnedItemRepository ownedItemRepository;
     // One constructor with all dependencies
-    public ProfileController(
-            AppUserRepository repository,
-            UserProfileRepository profileRepository,
-            TaskRepository taskRepository,
-            StreakService streakService,
-            ProfilePhotoService photoService) {
+        public ProfileController(
+                AppUserRepository repository,
+                UserProfileRepository profileRepository,
+                TaskRepository taskRepository,
+                StreakService streakService,
+                ProfilePhotoService photoService,
+                OwnedItemRepository ownedItemRepository) {
 
         this.repository = repository;
         this.profileRepository = profileRepository;
         this.taskRepository = taskRepository;
         this.streakService = streakService;
         this.photoService = photoService;
-    }
+        this.ownedItemRepository = ownedItemRepository;
+        }
+
 
     // Display the logged-in student's profile
     @GetMapping("/profile")
@@ -52,10 +54,18 @@ public class ProfileController {
                 .findById(user.getId())
                 .orElseGet(() -> new UserProfile(user.getId()));
 
+        List<OwnedItem> ownedItems =
+                ownedItemRepository.findByStudentEmail(user.getEmail());
+
+        model.addAttribute("ownedItems", ownedItems);      
+
         model.addAttribute("user", user);
         model.addAttribute("profile", profile);
         model.addAttribute("frame", user.getFrame());
         model.addAttribute("theme", user.getTheme());
+        model.addAttribute("coins", user.getCoins());
+        model.addAttribute("xp", user.getXp());
+
 
         // Study streak tracking
         int currentStreak =
@@ -83,16 +93,59 @@ public class ProfileController {
                 .filter(Task::isDone)
                 .count();
 
-        boolean firstQuestUnlocked =
+        // Check whether the student qualifies for each badge
+        boolean firstQuestQualified =
                 BadgeCalculator.hasFirstQuest(completedCount);
 
+        boolean sevenDayQualified =
+                BadgeCalculator.hasSevenDayStreak(currentStreak);
+
+        boolean taskMasterQualified =
+                BadgeCalculator.hasTaskMaster(completedCount);
+
+        // Remember new achievements permanently
+        boolean changed = false;
+
+        if (firstQuestQualified && !profile.isFirstQuestEarned()) {
+        profile.setFirstQuestEarned(true);
+        changed = true;
+        }
+
+        if (sevenDayQualified && !profile.isSevenDayStreakEarned()) {
+        profile.setSevenDayStreakEarned(true);
+        changed = true;
+        }
+
+        if (taskMasterQualified && !profile.isTaskMasterEarned()) {
+        profile.setTaskMasterEarned(true);
+        changed = true;
+        }
+
+        // Save newly earned badges to the database
+        if (changed) {
+        profileRepository.save(profile);
+        }
+
+        // Send saved badge statuses to Thymeleaf
         model.addAttribute(
                 "firstQuestUnlocked",
-                firstQuestUnlocked
+                profile.isFirstQuestEarned()
         );
 
-        return "profile";
+        model.addAttribute(
+                "sevenDayStreakUnlocked",
+                profile.isSevenDayStreakEarned()
+        );
+
+        model.addAttribute(
+                "taskMasterUnlocked",
+                profile.isTaskMasterEarned()
+        );
+
+           return "profile";
     }
+
+
 
     // Display the edit profile form
     @GetMapping("/profile/edit")
