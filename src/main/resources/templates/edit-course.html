@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" th:href="@{/css/themes.css}">
     <link rel="stylesheet" th:href="@{/css/nav.css}">
 </head>
+
 <body th:class="${theme}">
     <nav th:replace="~{fragments/navbar :: navbar('dashboard')}"></nav>
 
@@ -16,11 +18,10 @@
             <h1>Edit Course</h1>
 
             <p th:if="${param.error}" class="error">
-            Please fill in all fields.
+                Please fill in all fields.
             </p>
 
-            <form th:action="@{/courses/{id}/edit(id=${course.id})}"
-                  th:object="${course}" method="post">
+            <form th:action="@{/courses/{id}/edit(id=${course.id})}" th:object="${course}" method="post">
 
                 <label for="code">Course code</label>
                 <input id="code" type="text" th:field="*{code}" required>
@@ -33,7 +34,110 @@
 
                 <button type="submit">Save Changes</button>
             </form>
+
+            <hr>
+
+            <h2>Class Schedule</h2>
+
+            <p th:if="${param.meetingAdded}" class="success">
+                Class meeting added successfully.
+            </p>
+
+            <p th:if="${param.meetingUpdated}" class="success">
+                Class meeting updated successfully.
+            </p>
+
+            <p th:if="${param.meetingDeleted}" class="success">
+                Class meeting deleted successfully.
+            </p>
+
+            <p th:if="${param.meetingError}" class="error">
+                Please enter a valid time range and classroom.
+            </p>
+
+            <div th:if="${#lists.isEmpty(meetings)}">
+                <p>No class meetings added yet.</p>
+            </div>
+
+            <div th:each="meeting : ${meetings}" class="course-meeting">
+
+                <form th:action="@{/courses/{id}/meetings/{meetingId}/edit(
+            id=${course.id}, meetingId=${meeting.id})}" method="post">
+
+                    <label>Day</label>
+                    <select name="dayOfWeek" required>
+                        <option value="MONDAY" th:selected="${meeting.dayOfWeek.name() == 'MONDAY'}">Monday</option>
+                        <option value="TUESDAY" th:selected="${meeting.dayOfWeek.name() == 'TUESDAY'}">Tuesday</option>
+                        <option value="WEDNESDAY" th:selected="${meeting.dayOfWeek.name() == 'WEDNESDAY'}">Wednesday
+                        </option>
+                        <option value="THURSDAY" th:selected="${meeting.dayOfWeek.name() == 'THURSDAY'}">Thursday
+                        </option>
+                        <option value="FRIDAY" th:selected="${meeting.dayOfWeek.name() == 'FRIDAY'}">Friday</option>
+                        <option value="SATURDAY" th:selected="${meeting.dayOfWeek.name() == 'SATURDAY'}">Saturday
+                        </option>
+                        <option value="SUNDAY" th:selected="${meeting.dayOfWeek.name() == 'SUNDAY'}">Sunday</option>
+                    </select>
+
+                    <label>Start time</label>
+                    <input type="time" name="startTime" th:value="${meeting.startTime}" required>
+
+                    <label>End time</label>
+                    <input type="time" name="endTime" th:value="${meeting.endTime}" required>
+
+                    <label>Classroom</label>
+                    <input type="text" name="location" th:value="${meeting.location}" required>
+
+                    <button type="submit">Update Meeting</button>
+                </form>
+
+                <h3 th:text="${meeting.dayOfWeek}"></h3>
+
+                <p>
+                    <span th:text="${meeting.startTime}"></span>
+                    –
+                    <span th:text="${meeting.endTime}"></span>
+                </p>
+
+                <p>
+                    Classroom:
+                    <span th:text="${meeting.location}"></span>
+                </p>
+
+                <form th:action="@{/courses/{id}/meetings/{meetingId}/delete(
+                id=${course.id}, meetingId=${meeting.id})}" method="post">
+                    <button type="submit">Delete Meeting</button>
+                </form>
+            </div>
+
+            <h3>Add Class Meeting</h3>
+
+            <form th:action="@{/courses/{id}/meetings(id=${course.id})}" method="post">
+
+                <label for="dayOfWeek">Day</label>
+                <select id="dayOfWeek" name="dayOfWeek" required>
+                    <option value="MONDAY">Monday</option>
+                    <option value="TUESDAY">Tuesday</option>
+                    <option value="WEDNESDAY">Wednesday</option>
+                    <option value="THURSDAY">Thursday</option>
+                    <option value="FRIDAY">Friday</option>
+                    <option value="SATURDAY">Saturday</option>
+                    <option value="SUNDAY">Sunday</option>
+                </select>
+
+                <label for="startTime">Start time</label>
+                <input type="time" id="startTime" name="startTime" required>
+
+                <label for="endTime">End time</label>
+                <input type="time" id="endTime" name="endTime" required>
+
+                <label for="location">Classroom</label>
+                <input type="text" id="location" name="location" placeholder="e.g. AQ 3149" required>
+
+                <button type="submit">Add Meeting</button>
+            </form>
+
         </section>
     </main>
 </body>
+
 </html>

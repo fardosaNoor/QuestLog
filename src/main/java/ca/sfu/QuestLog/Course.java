@@ -2,6 +2,8 @@
 package ca.sfu.QuestLog;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Course {
@@ -21,6 +23,13 @@ public class Course {
 
     @Column(nullable = false)
     private String studentEmail;
+
+    @OneToMany(
+    mappedBy = "course",
+    cascade = CascadeType.ALL,
+    orphanRemoval = true
+    )
+    private List<CourseMeeting> meetings = new ArrayList<>();
 
     protected Course() {}
 
@@ -46,6 +55,14 @@ public class Course {
 
     public String getStudentEmail() {
     return studentEmail;
+    }
+
+    public List<CourseMeeting> getMeetings() {
+    return meetings;
+    }
+
+    public void addMeeting(CourseMeeting meeting) {
+    meetings.add(meeting);
     }
 
     public String getSemester() {
