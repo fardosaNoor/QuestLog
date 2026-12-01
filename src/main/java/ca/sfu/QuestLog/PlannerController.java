@@ -3,6 +3,7 @@ package ca.sfu.QuestLog;
 
 import jakarta.servlet.http.HttpSession;
 import java.time.DayOfWeek;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -17,6 +18,8 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -32,7 +35,11 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 public class PlannerController {
 
+    private static final Logger log = LoggerFactory.getLogger(PlannerController.class);
+
     private static final int CALENDAR_DAYS = 14;
+    // A task shows on Google Calendar as a 30-minute block ending at its due time.
+    private static final Duration TASK_EVENT_LENGTH = Duration.ofMinutes(30);
     private static final DateTimeFormatter DUE_FORMAT =
             DateTimeFormatter.ofPattern("EEE MMM d, h:mm a", Locale.ENGLISH);
     private static final DateTimeFormatter DAY_FORMAT =
@@ -81,6 +88,13 @@ public class PlannerController {
 
         ZoneId zone = ZoneId.of(zoneName);
         Instant now = Instant.now();
+
+        int removed = removeTasksDeletedOnGoogle(email);
+        if (removed > 0 && !model.containsAttribute("taskMessage")) {
+            model.addAttribute("taskMessage", removed == 1
+                    ? "1 task was deleted on Google Calendar, so it was removed here too."
+                    : removed + " tasks were deleted on Google Calendar, so they were removed here too.");
+        }
 
         List<Task> tasks = taskRepository.findByStudentEmail(email);
 
@@ -172,8 +186,26 @@ public class PlannerController {
             }
         }
 
-        taskRepository.save(new Task(title, dueAt, course, hours, email));
+        Task task = taskRepository.save(new Task(title, dueAt, course, hours, email));
         redirect.addFlashAttribute("taskMessage", "Task added!");
+
+        // Also put the deadline on the student's Google Calendar, if they connected it.
+        // The task is already saved, so a Google problem only shows a warning.
+        if (google.isConnected(email) && task.getGoogleEventId() == null) {
+            try {
+                String courseCode = course != null ? " (" + course.getCode() + ")" : "";
+                String eventId = google.createEvent(email, "Due: " + title + courseCode,
+                        dueAt.minus(TASK_EVENT_LENGTH), dueAt);
+                task.setGoogleEventId(eventId);
+                taskRepository.save(task);
+            } catch (Exception e) {
+                log.warn("Could not add task {} to Google Calendar", task.getId(), e);
+                redirect.addFlashAttribute("taskError",
+                        "Task added, but it couldn't be added to Google Calendar. "
+                        + "Try disconnecting and reconnecting Google Calendar.");
+            }
+        }
+
         return "redirect:/planner";
     }
 
@@ -188,8 +220,18 @@ public class PlannerController {
 
     @PostMapping("/tasks/{id}/delete")
     public String deleteTask(Authentication authentication, @PathVariable Long id) {
-        taskRepository.findByIdAndStudentEmail(id, authentication.getName())
-                .ifPresent(taskRepository::delete);
+        String email = authentication.getName();
+        taskRepository.findByIdAndStudentEmail(id, email).ifPresent(task -> {
+            // Remove its Google Calendar copy too, so the deadline doesn't linger there.
+            if (task.getGoogleEventId() != null && google.isConnected(email)) {
+                try {
+                    google.deleteEvent(email, task.getGoogleEventId());
+                } catch (Exception e) {
+                    log.warn("Could not remove task {} from Google Calendar", task.getId(), e);
+                }
+            }
+            taskRepository.delete(task);
+        });
         return "redirect:/planner";
     }
 
@@ -326,6 +368,34 @@ public class PlannerController {
     }
 
     // ---------------- Helpers ----------------
+
+    // Two-way sync: if the student deleted a task's event on Google Calendar, delete the task here.
+    // Returns how many tasks were removed. Any Google problem just skips the sync for this visit.
+    int removeTasksDeletedOnGoogle(String email) {
+        if (!google.isConnected(email)) {
+            return 0;
+        }
+        List<Task> linked = taskRepository.findByStudentEmail(email).stream()
+                .filter(t -> t.getGoogleEventId() != null)
+                .toList();
+        if (linked.isEmpty()) {
+            return 0;
+        }
+
+        Set<String> deletedOnGoogle;
+        try {
+            deletedOnGoogle = google.deletedTaskEventIds(email);
+        } catch (Exception e) {
+            log.warn("Could not check Google Calendar for deleted tasks", e);
+            return 0;
+        }
+
+        List<Task> toRemove = linked.stream()
+                .filter(t -> deletedOnGoogle.contains(t.getGoogleEventId()))
+                .toList();
+        taskRepository.deleteAll(toRemove);
+        return toRemove.size();
+    }
 
     private List<CalendarItem> calendarItems(String email, ZoneId zone, Instant now) {
         Instant from = now.atZone(zone).toLocalDate().atStartOfDay(zone).toInstant();

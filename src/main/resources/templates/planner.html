@@ -230,7 +230,7 @@
                 <h2>📅 Calendar (next 14 days)</h2>
 
                 <div th:if="${connected}">
-                    <p>Google Calendar is connected.</p>
+                    <p>Google Calendar is connected. New tasks are added to it automatically.</p>
                     <form class="inline" th:action="@{/calendar/disconnect}" method="post">
                         <button type="submit">Disconnect Google Calendar</button>
                     </form>

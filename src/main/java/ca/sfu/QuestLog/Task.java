@@ -32,6 +32,9 @@ public class Task {
 
     private Instant completedAt;
 
+    // Id of the matching event on the student's Google Calendar, or null if it hasn't been added there.
+    private String googleEventId;
+
     protected Task() {}
 
     public Task(String title, Instant dueAt, Course course,
@@ -83,5 +86,13 @@ public class Task {
         } else {
             this.completedAt = null;
         }
+    }
+
+    public String getGoogleEventId() {
+        return googleEventId;
+    }
+
+    public void setGoogleEventId(String googleEventId) {
+        this.googleEventId = googleEventId;
     }
 }
