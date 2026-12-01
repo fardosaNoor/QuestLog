@@ -34,14 +34,20 @@
             <h2>👤 Personal Information</h2>
 
             <div class="profile-photo-section">
-                <div class="profile-avatar">
-                    <span th:text="${#strings.substring(user.name, 0, 1)}">
-                        S
-                    </span>
+                <div class="profile-avatar-wrap">
+                    <div class="profile-avatar">
+                        <span th:text="${#strings.substring(user.name, 0, 1)}">
+                            S
+                        </span>
+                        <img th:src="@{/profile/photo}"
+                            alt="Profile picture"
+                            onerror="this.style.display='none'">
+                    </div>
 
-                    <img th:src="@{/profile/photo}"
-                        alt="Profile picture"
-                        onerror="this.style.display='none'">
+                    <img th:if="${frame != null}"
+                         class="profile-frame"
+                         th:src="@{/images/frames/{name}.png(name=${frame})}"
+                         alt="">
                 </div>
 
                 <form th:action="@{/profile/photo}"

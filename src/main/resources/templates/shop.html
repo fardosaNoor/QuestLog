@@ -20,9 +20,10 @@
 
         <p th:if="${param.bought}" class="success">Purchase successful!</p>
         <p th:if="${param.used}" class="success">Theme changed!</p>
+        <p th:if="${param.frameUsed}" class="success">Frame changed!</p>
         <p th:if="${param.notEnoughCoins}" class="error">Not enough coins.</p>
         <p th:if="${param.owned}" class="error">You already own this item.</p>
-        <p th:if="${param.notOwned}" class="error">You need to buy this theme first.</p>
+        <p th:if="${param.notOwned}" class="error">You need to buy this item first.</p>
         <p th:if="${param.frozen}" class="success">Streak freeze used! Your streak is safe today.</p>
         <p th:if="${param.noFreezes}" class="error">You don't have any streak freezes.</p>
         <p th:if="${param.alreadyFrozen}" class="error">You already used a streak freeze today.</p>
@@ -30,9 +31,24 @@
         <h2 class="shop-heading">Themes</h2>
         <div class="dashboard-grid">
             <section class="card"
+                     th:classappend="${theme == null} ? 'in-use'">
+                <div class="shop-card-top">
+                    <span class="color-icon theme-default"></span>
+                    <form th:if="${theme != null}"
+                          th:action="@{/shop/use}" method="post">
+                        <input type="hidden" name="itemName" value="default">
+                        <button type="submit" class="buy-button">Use</button>
+                    </form>
+                    <span th:if="${theme == null}" class="badge">In use</span>
+                </div>
+                <h3>Default</h3>
+                <p>Free</p>
+            </section>
+
+            <section class="card"
                      th:classappend="${theme == 'theme-green'} ? 'in-use'">
                 <div class="shop-card-top">
-                    <span class="color-icon theme-green"></span>
+                    <img class="theme-icon" th:src="@{/images/themes/logo.png}" alt="">
                     <form th:unless="${#lists.contains(ownedItems, 'theme-green')}"
                           th:action="@{/shop/buy}" method="post">
                         <input type="hidden" name="itemName" value="theme-green">
@@ -45,14 +61,14 @@
                     </form>
                     <span th:if="${theme == 'theme-green'}" class="badge">In use</span>
                 </div>
-                <h3>Green</h3>
+                <h3>Forest</h3>
                 <p>10 coins</p>
             </section>
 
             <section class="card"
                      th:classappend="${theme == 'theme-red'} ? 'in-use'">
                 <div class="shop-card-top">
-                    <span class="color-icon theme-red"></span>
+                    <img class="theme-icon" th:src="@{/images/themes/logo1.png}" alt="">
                     <form th:unless="${#lists.contains(ownedItems, 'theme-red')}"
                           th:action="@{/shop/buy}" method="post">
                         <input type="hidden" name="itemName" value="theme-red">
@@ -65,14 +81,14 @@
                     </form>
                     <span th:if="${theme == 'theme-red'}" class="badge">In use</span>
                 </div>
-                <h3>Red</h3>
+                <h3>Autumn</h3>
                 <p>10 coins</p>
             </section>
 
             <section class="card"
                      th:classappend="${theme == 'theme-pink'} ? 'in-use'">
                 <div class="shop-card-top">
-                    <span class="color-icon theme-pink"></span>
+                    <img class="theme-icon" th:src="@{/images/themes/logo3.png}" alt="">
                     <form th:unless="${#lists.contains(ownedItems, 'theme-pink')}"
                           th:action="@{/shop/buy}" method="post">
                         <input type="hidden" name="itemName" value="theme-pink">
@@ -85,14 +101,14 @@
                     </form>
                     <span th:if="${theme == 'theme-pink'}" class="badge">In use</span>
                 </div>
-                <h3>Pink</h3>
+                <h3>Sakura</h3>
                 <p>10 coins</p>
             </section>
 
             <section class="card"
                      th:classappend="${theme == 'theme-blue'} ? 'in-use'">
                 <div class="shop-card-top">
-                    <span class="color-icon theme-blue"></span>
+                    <img class="theme-icon" th:src="@{/images/themes/logo2.png}" alt="">
                     <form th:unless="${#lists.contains(ownedItems, 'theme-blue')}"
                           th:action="@{/shop/buy}" method="post">
                         <input type="hidden" name="itemName" value="theme-blue">
@@ -105,35 +121,106 @@
                     </form>
                     <span th:if="${theme == 'theme-blue'}" class="badge">In use</span>
                 </div>
-                <h3>Blue</h3>
+                <h3>Ocean</h3>
                 <p>10 coins</p>
             </section>
         </div>
 
         <h2 class="shop-heading">Profile Frames</h2>
         <div class="dashboard-grid">
-            <section class="card">
-                <span class="badge">Coming soon</span>
-                <h3>Item name</h3>
-                <p>? coins</p>
+            <section class="card"
+                     th:classappend="${frame == null} ? 'in-use'">
+                <div class="shop-card-top">
+                    <span class="no-frame-icon"></span>
+                    <form th:if="${frame != null}"
+                          th:action="@{/shop/frame/use}" method="post">
+                        <input type="hidden" name="itemName" value="none">
+                        <button type="submit" class="buy-button">Use</button>
+                    </form>
+                    <span th:if="${frame == null}" class="badge">In use</span>
+                </div>
+                <h3>No Frame</h3>
+                <p>Free</p>
             </section>
 
-            <section class="card">
-                <span class="badge">Coming soon</span>
-                <h3>Item name</h3>
-                <p>? coins</p>
+            <section class="card"
+                     th:classappend="${frame == 'frame-sakura'} ? 'in-use'">
+                <div class="shop-card-top">
+                    <img class="frame-icon" th:src="@{/images/frames/frame-sakura.png}" alt="">
+                    <form th:unless="${#lists.contains(ownedItems, 'frame-sakura')}"
+                          th:action="@{/shop/buy}" method="post">
+                        <input type="hidden" name="itemName" value="frame-sakura">
+                        <button type="submit" class="buy-button">Buy</button>
+                    </form>
+                    <form th:if="${#lists.contains(ownedItems, 'frame-sakura') and frame != 'frame-sakura'}"
+                          th:action="@{/shop/frame/use}" method="post">
+                        <input type="hidden" name="itemName" value="frame-sakura">
+                        <button type="submit" class="buy-button">Use</button>
+                    </form>
+                    <span th:if="${frame == 'frame-sakura'}" class="badge">In use</span>
+                </div>
+                <h3>Sakura</h3>
+                <p>10 coins</p>
             </section>
 
-            <section class="card">
-                <span class="badge">Coming soon</span>
-                <h3>Item name</h3>
-                <p>? coins</p>
+            <section class="card"
+                     th:classappend="${frame == 'frame-oak'} ? 'in-use'">
+                <div class="shop-card-top">
+                    <img class="frame-icon" th:src="@{/images/frames/frame-oak.png}" alt="">
+                    <form th:unless="${#lists.contains(ownedItems, 'frame-oak')}"
+                          th:action="@{/shop/buy}" method="post">
+                        <input type="hidden" name="itemName" value="frame-oak">
+                        <button type="submit" class="buy-button">Buy</button>
+                    </form>
+                    <form th:if="${#lists.contains(ownedItems, 'frame-oak') and frame != 'frame-oak'}"
+                          th:action="@{/shop/frame/use}" method="post">
+                        <input type="hidden" name="itemName" value="frame-oak">
+                        <button type="submit" class="buy-button">Use</button>
+                    </form>
+                    <span th:if="${frame == 'frame-oak'}" class="badge">In use</span>
+                </div>
+                <h3>Oak</h3>
+                <p>10 coins</p>
             </section>
 
-            <section class="card">
-                <span class="badge">Coming soon</span>
-                <h3>Item name</h3>
-                <p>? coins</p>
+            <section class="card"
+                     th:classappend="${frame == 'frame-christmas'} ? 'in-use'">
+                <div class="shop-card-top">
+                    <img class="frame-icon" th:src="@{/images/frames/frame-christmas.png}" alt="">
+                    <form th:unless="${#lists.contains(ownedItems, 'frame-christmas')}"
+                          th:action="@{/shop/buy}" method="post">
+                        <input type="hidden" name="itemName" value="frame-christmas">
+                        <button type="submit" class="buy-button">Buy</button>
+                    </form>
+                    <form th:if="${#lists.contains(ownedItems, 'frame-christmas') and frame != 'frame-christmas'}"
+                          th:action="@{/shop/frame/use}" method="post">
+                        <input type="hidden" name="itemName" value="frame-christmas">
+                        <button type="submit" class="buy-button">Use</button>
+                    </form>
+                    <span th:if="${frame == 'frame-christmas'}" class="badge">In use</span>
+                </div>
+                <h3>Christmas Wreath</h3>
+                <p>10 coins</p>
+            </section>
+
+            <section class="card"
+                     th:classappend="${frame == 'frame-present'} ? 'in-use'">
+                <div class="shop-card-top">
+                    <img class="frame-icon" th:src="@{/images/frames/frame-present.png}" alt="">
+                    <form th:unless="${#lists.contains(ownedItems, 'frame-present')}"
+                          th:action="@{/shop/buy}" method="post">
+                        <input type="hidden" name="itemName" value="frame-present">
+                        <button type="submit" class="buy-button">Buy</button>
+                    </form>
+                    <form th:if="${#lists.contains(ownedItems, 'frame-present') and frame != 'frame-present'}"
+                          th:action="@{/shop/frame/use}" method="post">
+                        <input type="hidden" name="itemName" value="frame-present">
+                        <button type="submit" class="buy-button">Use</button>
+                    </form>
+                    <span th:if="${frame == 'frame-present'}" class="badge">In use</span>
+                </div>
+                <h3>Present</h3>
+                <p>10 coins</p>
             </section>
         </div>
 
@@ -156,18 +243,6 @@
                 <p>80 coins</p>
                 <p>You have <span th:text="${streakFreezes}">0</span></p>
                 <span th:if="${frozenToday}" class="badge">Streak protected today</span>
-            </section>
-
-            <section class="card">
-                <span class="badge">Coming soon</span>
-                <h3>Item name</h3>
-                <p>? coins</p>
-            </section>
-
-            <section class="card">
-                <span class="badge">Coming soon</span>
-                <h3>Item name</h3>
-                <p>? coins</p>
             </section>
 
             <section class="card">
