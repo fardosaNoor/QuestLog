@@ -40,8 +40,10 @@ class TaskGoogleSyncTest {
     void setUp() {
         tasks = mock(TaskRepository.class);
         google = mock(GoogleCalendarService.class);
+        reminders = mock(TaskReminderService.class);
         controller = new PlannerController(tasks, mock(CourseRepository.class),
-                mock(CalendarEventRepository.class), google);
+                mock(CalendarEventRepository.class), google, reminders,
+                mock(AppUserRepository.class));
         ReflectionTestUtils.setField(controller, "zoneName", ZONE.getId());
         when(tasks.save(any(Task.class))).thenAnswer(inv -> inv.getArgument(0));
     }

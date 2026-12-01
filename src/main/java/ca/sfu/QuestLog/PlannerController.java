@@ -248,6 +248,8 @@ public class PlannerController {
 
             taskRepository.save(task);
         });
+        return "redirect:/planner";
+    }
 
     @PostMapping("/tasks/{id}/delete")
     public String deleteTask(Authentication authentication, @PathVariable Long id) {
