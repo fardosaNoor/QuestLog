@@ -27,6 +27,8 @@
         <p th:if="${param.frozen}" class="success">Streak freeze used! Your streak is safe today.</p>
         <p th:if="${param.noFreezes}" class="error">You don't have any streak freezes.</p>
         <p th:if="${param.alreadyFrozen}" class="error">You already used a streak freeze today.</p>
+        <p th:if="${param.boosted}" class="success">Coin Booster on! You'll earn 2× coins from tasks for 24 hours.</p>
+        <p th:if="${param.boostActive}" class="error">Your Coin Booster is already active.</p>
 
         <h2 class="shop-heading">Themes</h2>
         <div class="dashboard-grid">
@@ -246,9 +248,18 @@
             </section>
 
             <section class="card">
-                <span class="badge">Coming soon</span>
-                <h3>Item name</h3>
-                <p>? coins</p>
+                <div class="shop-card-top">
+                    <span class="item-icon">⚡</span>
+                    <form th:unless="${boostActive}"
+                          th:action="@{/shop/boost/buy}" method="post">
+                        <button type="submit" class="buy-button">Buy</button>
+                    </form>
+                    <span th:if="${boostActive}" class="badge">Active</span>
+                </div>
+                <h3>Coin Booster</h3>
+                <p>30 coins</p>
+                <p>Earn 2× coins from completed tasks for 24 hours.</p>
+                <p th:if="${boostActive}">Active until <span th:text="${boostUntil}">Dec 1, 5:00 PM</span></p>
             </section>
         </div>
     </main>

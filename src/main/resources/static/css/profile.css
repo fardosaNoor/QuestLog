@@ -676,6 +676,7 @@ body {
 .collection-equip-btn:focus-visible {
     outline: 2px solid #37805a;
     outline-offset: 2px;
+}
 .profile-avatar-wrap {
     position: relative;
     width: 110px;
@@ -691,4 +692,9 @@ body {
     width: 158px;
     height: 158px;
     pointer-events: none;
+}
+
+.collection-frame {
+    width: 44px;
+    height: 44px;
 }
