@@ -1,8 +1,14 @@
-
 package ca.sfu.QuestLog;
 
-import jakarta.persistence.*;
 import java.time.Instant;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 // Epic 3: a task a student wants to get done, optionally linked to a course.
 @Entity
@@ -31,6 +37,10 @@ public class Task {
     private String studentEmail;
 
     private Instant completedAt;
+
+    
+    @Column(nullable = false)
+    private boolean rewardsClaimed = false;
 
     protected Task() {}
 
@@ -84,4 +94,13 @@ public class Task {
             this.completedAt = null;
         }
     }
+
+    public boolean isRewardsClaimed() {
+        return rewardsClaimed;
+    }
+
+    public void setRewardsClaimed(boolean rewardsClaimed) {
+        this.rewardsClaimed = rewardsClaimed;
+    }
+
 }

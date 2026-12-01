@@ -78,6 +78,18 @@
                     </strong>
                 </div>
 
+                <div class="profile-coins">
+                    <strong>Coins:</strong>
+                    <span th:text="${coins}">0</span>
+                </div>
+
+
+                <div class="profile-xp">
+                    <strong>Total XP:</strong>
+                    <span th:text="${xp}">0</span>
+                </div>
+
+
             </div>
 
             <a class="profile-link"
@@ -114,21 +126,49 @@
                     </span>
                 </div>
 
-                <div class="badge">
+                            
+                <div class="badge"
+                    th:classappend="${profile.sevenDayStreakEarned} ? 'unlocked' : ''">
+
                     <div class="badge-icon">🔥</div>
+
                     <h3>7-Day Streak</h3>
+
                     <p>
-                        Complete tasks for 7
-                        consecutive days
+                        Complete tasks for 7 consecutive days
                     </p>
-                    <span class="locked">🔒 Locked</span>
+
+                    <span th:if="${profile.sevenDayStreakEarned}"
+                        class="unlocked">
+                        🏆 Unlocked!
+                    </span>
+
+                    <span th:unless="${profile.sevenDayStreakEarned}"
+                        class="locked">
+                        🔒 Locked
+                    </span>
                 </div>
 
-                <div class="badge">
+
+                                
+                <div class="badge"
+                    th:classappend="${profile.taskMasterEarned} ? 'unlocked' : ''">
+
                     <div class="badge-icon">⭐</div>
+
                     <h3>Task Master</h3>
                     <p>Complete 10 tasks</p>
-                    <span class="locked">🔒 Locked</span>
+
+                    <span th:if="${profile.taskMasterEarned}"
+                        class="unlocked">
+                        🏆 Unlocked!
+                    </span>
+
+                    <span th:unless="${profile.taskMasterEarned}"
+                        class="locked">
+                        🔒 Locked
+                    </span>
+
                 </div>
 
             </div>
@@ -158,20 +198,42 @@
             <!-- Purchased items -->
             <div class="collection-grid"
                 th:unless="${#lists.isEmpty(ownedItems)}">
-
+                                        
                 <div class="collection-item"
                     th:each="item : ${ownedItems}">
 
-                    <span class="collection-icon">🎁</span>
+                    <div class="collection-top">
+                        <span class="theme-swatch"
+                            th:classappend="${item.itemName}">
+                        </span>
 
-                    <h3 th:text="${item.itemName}">
-                        Purchased Item
+                        <span th:if="${item.itemName == theme}"
+                            class="equipped-label">
+                            Equipped
+                        </span>
+
+                        <form th:unless="${item.itemName == theme}"
+                            th:action="@{/shop/use}"
+                            method="post">
+
+                            <input type="hidden"
+                                name="itemName"
+                                th:value="${item.itemName}">
+
+                            <button type="submit" class="collection-equip-btn">
+                                Equip
+                            </button>
+                        </form>
+                    </div>
+                <div class="collection-details">
+                    <h3 th:text="${#strings.capitalize(#strings.substringAfter(item.itemName, 'theme-'))}">
+                        Green
                     </h3>
-
-                    <span class="owned-label">Owned</span>
-
+                    <span class="collection-owned">Owned</span>
                 </div>
+
             </div>
+        </div>
 
         </section>
 

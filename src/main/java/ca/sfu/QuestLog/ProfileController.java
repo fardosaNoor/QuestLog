@@ -62,6 +62,9 @@ public class ProfileController {
         model.addAttribute("user", user);
         model.addAttribute("profile", profile);
         model.addAttribute("theme", user.getTheme());
+        model.addAttribute("coins", user.getCoins());
+        model.addAttribute("xp", user.getXp());
+
 
         // Study streak tracking
         int currentStreak =

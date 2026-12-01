@@ -592,28 +592,88 @@ body {
 }
 
 .collection-item {
-    background: var(--lavender-light);
-    border: 1px solid var(--border);
-    padding: 20px;
-    border-radius: 16px;
-    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e9e5ee;
+    border-radius: 14px;
+    padding: 16px;
+    min-height: 110px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    text-align: left;
 }
 
-.collection-icon {
-    font-size: 32px;
+/* Top row: colour square and action */
+.collection-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
 }
 
-.collection-item h3 {
-    font-size: 16px;
-    color: var(--lavender-dark);
-}
-
-.owned-label {
+.theme-swatch {
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
     display: inline-block;
-    background: white;
-    color: var(--success);
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
+    background: #cccccc;
+}
+
+.theme-swatch.theme-green {
+    background: #9db9ab;
+}
+
+.theme-swatch.theme-red {
+    background: #c97070;
+}
+
+.theme-swatch.theme-pink {
+    background: #d77aa2;
+}
+
+.theme-swatch.theme-blue {
+    background: #6ca0ce;
+}
+
+/* Theme name and ownership */
+.collection-details h3 {
+    margin: 0 0 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.collection-owned {
+    font-size: 11px;
+    color: #999;
+}
+
+/* Equip and Equipped */
+.collection-top form {
+    margin: 0;
+}
+
+.collection-equip-btn,
+.equipped-label {
+    background: #e6f5eb;
+    color: #37805a;
+    border: none;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.collection-equip-btn {
+    cursor: pointer;
+}
+
+.collection-equip-btn:hover {
+    background: #d4ebdc;
+}
+
+.collection-equip-btn:focus-visible {
+    outline: 2px solid #37805a;
+    outline-offset: 2px;
 }

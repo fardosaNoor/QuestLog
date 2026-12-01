@@ -1,7 +1,6 @@
 
 package ca.sfu.QuestLog;
 
-import jakarta.servlet.http.HttpSession;
 import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -17,6 +16,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -27,6 +27,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.transaction.annotation.Transactional;
+
+
+import jakarta.servlet.http.HttpSession;
 
 // Epic 3: Calendar and Task Management (tasks, urgency, Google Calendar, study plan).
 @Controller
@@ -178,18 +182,35 @@ public class PlannerController {
     }
 
     @PostMapping("/tasks/{id}/toggle")
-    public String toggleTask(Authentication authentication, @PathVariable Long id) {
-        taskRepository.findByIdAndStudentEmail(id, authentication.getName()).ifPresent(task -> {
+    @Transactional
+    public String toggleTask(
+            Authentication authentication,
+            @PathVariable Long id) {
+
+        taskRepository.findByIdAndStudentEmail(
+                id, authentication.getName()
+        ).ifPresent(task -> {
+
             task.toggleDone();
+
+            // Give rewards only for the first completion
+            if (task.isDone() && !task.isRewardsClaimed()) {
+
+                AppUser user = userRepository
+                        .findByEmail(authentication.getName())
+                        .orElseThrow();
+
+                user.setXp(user.getXp() + 10);
+                user.setCoins(user.getCoins() + 5);
+
+                task.setRewardsClaimed(true);
+
+                userRepository.save(user);
+            }
+
             taskRepository.save(task);
         });
-        return "redirect:/planner";
-    }
 
-    @PostMapping("/tasks/{id}/delete")
-    public String deleteTask(Authentication authentication, @PathVariable Long id) {
-        taskRepository.findByIdAndStudentEmail(id, authentication.getName())
-                .ifPresent(taskRepository::delete);
         return "redirect:/planner";
     }
 
