@@ -91,11 +91,15 @@ APIs
 
 QuestLog will use two web REST APIs:
 
-API                                 Used for	                                                          Where
+API                                 Used for	                                                       
 
-Google Calendar API	    Reads a student's calendar events over HTTPS after they give          	Calendar and Task Management (show events                           permission through Google sign-in                                       alongside tasks) and CMS (detect overlaps)
+Google Calendar API
+- Used for: Reads a student's calendar events over HTTPS after they give permission through Google sign-in
+- Where: Calendar and Task Management (show events alongside tasks) and CMS (detect overlaps)
                                 
-Resend API	            Sends reminder emails and daily summaries over HTTPS	                  Notifications and Reminders
+Resend API
+-  Used for: Sends reminder emails and daily summaries over HTTPS
+-  Where: Notifications and Reminders
 
 Is This Enough Work for Five People?
 
