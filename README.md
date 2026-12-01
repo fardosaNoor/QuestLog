@@ -93,3 +93,14 @@ We think it is. Each member owns one epic, and each epic has several smaller fea
 so everyone has a major feature to work on. The epics also depend on each other, since rewards
 need tasks to be completed and notifications need deadlines from the calendar, so we will need to
 work together and agree on how the parts connect.
+
+## AI Usage Disclosure
+
+Generative AI was used during this project as a support tool. It was used for:
+
+- Explaining concepts and answering questions (for example, Git workflows, OAuth, and Agile practices)
+- Help with debugging and troubleshooting errors
+- Help with solving bugs across all contributors codes
+- Suggestions for code and documentation
+
+All AI-generated suggestions were reviewed, tested, and modified by our team. We understand the code we submitted and take full responsibility for the final work.
