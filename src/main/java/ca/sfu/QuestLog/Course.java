@@ -44,6 +44,10 @@ public class Course {
         return name;
     }
 
+    public String getStudentEmail() {
+    return studentEmail;
+    }
+
     public String getSemester() {
         return semester;
     }
