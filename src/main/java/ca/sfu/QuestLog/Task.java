@@ -35,6 +35,9 @@ public class Task {
     // Id of the matching event on the student's Google Calendar, or null if it hasn't been added there.
     private String googleEventId;
 
+    // When the "due within 24 hours" email went out, or null if it hasn't been sent.
+    private Instant reminderSentAt;
+
     protected Task() {}
 
     public Task(String title, Instant dueAt, Course course,
@@ -94,5 +97,13 @@ public class Task {
 
     public void setGoogleEventId(String googleEventId) {
         this.googleEventId = googleEventId;
+    }
+
+    public Instant getReminderSentAt() {
+        return reminderSentAt;
+    }
+
+    public void markReminderSent(Instant when) {
+        this.reminderSentAt = when;
     }
 }

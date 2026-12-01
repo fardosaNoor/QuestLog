@@ -58,20 +58,23 @@ public class PlannerController {
     private final CourseRepository courseRepository;
     private final CalendarEventRepository eventRepository;
     private final GoogleCalendarService google;
+    private final TaskReminderService reminders;
     private final AppUserRepository userRepository;
 
     @Value("${PLANNER_ZONE:America/Vancouver}")
     private String zoneName;
 
-        public PlannerController(TaskRepository taskRepository,
+    public PlannerController(TaskRepository taskRepository,
                              CourseRepository courseRepository,
                              CalendarEventRepository eventRepository,
                              GoogleCalendarService google,
+                             TaskReminderService reminders,
                              AppUserRepository userRepository) {
         this.taskRepository = taskRepository;
         this.courseRepository = courseRepository;
         this.eventRepository = eventRepository;
         this.google = google;
+        this.reminders = reminders;
         this.userRepository = userRepository;
     }
 
@@ -205,6 +208,9 @@ public class PlannerController {
                         + "Try disconnecting and reconnecting Google Calendar.");
             }
         }
+
+        // Due within 24 hours? Email the reminder now rather than at the next scheduled run.
+        reminders.remindIfDueSoon(task);
 
         return "redirect:/planner";
     }
